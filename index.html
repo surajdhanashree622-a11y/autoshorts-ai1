@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#11162a"><link rel="manifest" href="manifest.webmanifest">
+<title>AutoShorts AI</title>
+<style>
+:root{--bg:#0e1325;--panel:#1a2239;--muted:#aab4ca;--purple:#8064ff;--line:#35405c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:720px;margin:auto;padding:18px 15px 42px}.top{display:flex;align-items:center;gap:12px;margin:8px 0 20px}.logo{background:var(--purple);padding:12px;border-radius:14px;font-size:24px}.sub{color:var(--muted);font-size:12px}
+h1{font-size:23px;margin:0}h2{font-size:18px;margin:22px 0 4px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:var(--panel);border-radius:13px;padding:12px}.stat b{display:block;font-size:20px}.stat span{color:var(--muted);font-size:11px}
+label{display:block;color:var(--muted);font-size:11px;font-weight:700;margin:13px 0 6px;text-transform:uppercase}
+input,select,textarea{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#11182c;color:white;font:inherit}textarea{min-height:76px;resize:vertical}
+button{border:0;border-radius:12px;background:var(--purple);color:white;font-weight:700;padding:13px 15px;font-size:14px;cursor:pointer;width:100%;margin-top:13px}
+button.secondary{background:#303b58}button:active{opacity:.8}.row{display:flex;gap:10px;align-items:center}.row>*{flex:1}
+.check{display:flex;align-items:center;gap:9px;margin-top:12px;color:#fff}.check input{width:auto}
+.notice{color:#ffd58c;font-size:12px;line-height:1.5}.good{color:#8ce2b3}.pipeline{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}.pipeline:last-child{border:0}.num{background:#303b58;border-radius:9px;padding:9px 11px}.pipeline small{display:block;color:var(--muted);margin-top:3px}
+#result{white-space:pre-wrap;line-height:1.55;font-size:13px;background:#11182c;border-radius:12px;padding:12px;margin-top:12px;display:none}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+</style></head>
+<body><main>
+<div class="top"><div class="logo">🎬</div><div style="flex:1"><h1>AutoShorts AI</h1><div class="sub">Your mobile Shorts studio · MVP</div></div><span class="sub">v0.2</span></div>
+<div class="stats"><div class="stat"><b>9:16</b><span>Shorts format</span></div><div class="stat"><b>₹0</b><span>Starter budget</span></div><div class="stat"><b>Mobile</b><span>Android first</span></div></div>
+
+<h2>Create a Short</h2><div class="sub">Prepare a script and production brief on your phone.</div>
+<section class="card">
+<label>Video category</label><select id="category"><option>Funny Cartoon</option><option>Horror Stories</option><option>Motivational</option><option>Mythology / Devotional</option><option>Educational</option><option>Animal Stories</option><option>Adventure / Action</option><option>Kids Stories</option><option>All Categories</option></select>
+<label>Topic / story idea</label><textarea id="topic">A clever monkey becomes a police officer</textarea>
+<div class="row"><div><label>Language</label><select id="language"><option>Hindi</option><option>English</option><option>Marathi</option><option>Hinglish</option></select></div><div><label>Duration</label><select id="duration"><option>30 seconds</option><option>45 seconds</option><option selected>60 seconds</option><option>90 seconds</option></select></div></div>
+<label>Narrator style</label><select id="voice"><option>Deep cinematic male</option><option>Funny cartoon voice</option><option>Female storyteller</option><option>Natural Hindi voice</option></select>
+<button id="make">✨ Create script & video brief</button>
+<div id="result"></div>
+<div class="row"><button class="secondary" id="copy" style="display:none">Copy script</button><button class="secondary" id="save" style="display:none">Save draft</button></div>
+</section>
+
+<h2>Publishing schedule</h2><div class="sub">Save your intended upload routine on this device.</div>
+<section class="card">
+<label>Daily target</label><select id="frequency"><option>1 Short daily</option><option selected>2 Shorts daily</option><option>3 Shorts daily</option></select>
+<div class="row"><div><label>First publish time</label><input id="time1" type="time" value="18:00"></div><div><label>Second publish time</label><input id="time2" type="time" value="21:00"></div></div>
+<label class="check"><input id="approval" type="checkbox" checked> Require my approval before upload</label>
+<button id="saveSchedule">Save schedule on this phone</button><p id="scheduleStatus" class="sub"></p>
+</section>
+
+<h2>Automation roadmap</h2><section class="card">
+<div class="pipeline"><span class="num">01</span><div><b>Script generation</b><small>Prototype template generator; AI API not connected</small></div></div>
+<div class="pipeline"><span class="num">02</span><div><b>Visuals and narration</b><small>Connect free-tier tools where available</small></div></div>
+<div class="pipeline"><span class="num">03</span><div><b>Video assembly</b><small>FFmpeg rendering module planned</small></div></div>
+<div class="pipeline"><span class="num">04</span><div><b>YouTube upload</b><small>Google OAuth + YouTube Data API required</small></div></div>
+<div class="pipeline"><span class="num">05</span><div><b>Automatic scheduling</b><small>Needs a reliable scheduler/backend; not active yet</small></div></div>
+</section>
+<p class="notice">Honest MVP status: this app currently creates a draft script/brief and saves settings locally. It does not generate finished AI videos, run in the background, or upload to YouTube yet. Free service quotas and YouTube API rules apply. Never share your Google password or API secrets in this app.</p>
+<footer>AutoShorts AI · Mobile web prototype · Data stays in this browser</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let current="";
+function makeScript(){
+ const topic=$("topic").value.trim(); if(!topic){alert("Please enter a topic.");return}
+ const cat=$("category").value, lang=$("language").value, dur=$("duration").value, voice=$("voice").value;
+ const hindi=lang==="Hindi"||lang==="Hinglish";
+ const lines=hindi?[
+ `शीर्षक: ${topic}`,
+ `ओपनिंग हुक: क्या आपने कभी ऐसा कुछ देखा है? आज की कहानी है — ${topic}।`,
+ `सीन 1: कहानी की जगह और मुख्य किरदार का परिचय।`,
+ `सीन 2: अचानक एक मजेदार या चौंकाने वाली समस्या सामने आती है।`,
+ `सीन 3: किरदार अपनी समझदारी और हिम्मत से समस्या का हल खोजता है।`,
+ `सीन 4: एक अप्रत्याशित मोड़ कहानी को और दिलचस्प बना देता है।`,
+ `क्लाइमैक्स: आखिर में किरदार ऐसा कदम उठाता है जिसकी किसी ने उम्मीद नहीं की थी।`,
+ `एंडिंग: इस कहानी से हमें एक अच्छी सीख मिलती है। ऐसी और कहानियों के लिए चैनल को फॉलो करें।`
+ ]:[
+ `Title: ${topic}`,
+ `Hook: What happens when an ordinary day turns extraordinary?`,
+ `Scene 1: Introduce the setting and main character.`,
+ `Scene 2: A surprising problem appears.`,
+ `Scene 3: The character tries a clever solution.`,
+ `Scene 4: An unexpected twist changes everything.`,
+ `Climax: The character makes a bold final move.`,
+ `Ending: Share the lesson and invite viewers to follow for more.`
+ ];
+ current=`AUTOSHORTS AI — VIDEO BRIEF\nCategory: ${cat}\nTopic: ${topic}\nLanguage: ${lang}\nDuration: ${dur}\nVoice: ${voice}\nFormat: 9:16 vertical\n\n${lines.join("\n\n")}\n\nPRODUCTION NOTES\n- Keep character appearance consistent across scenes.\n- Use original or properly licensed visuals, music and sound effects.\n- Add readable subtitles and keep important text away from screen edges.\n- Review facts, rights and child-safety suitability before publishing.\n\nNOTE: This is a starter outline, not a rendered video or generated AI narration.`;
+ $("result").textContent=current;$("result").style.display="block";$("copy").style.display="block";$("save").style.display="block";
+}
+$("make").onclick=makeScript;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(current);alert("Script copied.")}catch(e){alert("Select and copy the script manually.")}};
+$("save").onclick=()=>{let drafts=JSON.parse(localStorage.getItem("as_drafts")||"[]");drafts.unshift({text:current,date:new Date().toISOString()});localStorage.setItem("as_drafts",JSON.stringify(drafts.slice(0,30)));alert("Draft saved on this phone.")};
+$("saveSchedule").onclick=()=>{const s={frequency:$("frequency").value,time1:$("time1").value,time2:$("time2").value,approval:$("approval").checked};localStorage.setItem("as_schedule",JSON.stringify(s));$("scheduleStatus").textContent="Saved on this device: "+s.frequency+" · "+s.time1+(s.frequency!=="1 Short daily"?" / "+s.time2:"")+" · Approval "+(s.approval?"ON":"OFF");};
+const old=localStorage.getItem("as_schedule");if(old){const s=JSON.parse(old);$("frequency").value=s.frequency;$("time1").value=s.time1;$("time2").value=s.time2;$("approval").checked=s.approval;$("scheduleStatus").textContent="Your saved schedule is loaded."}
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>

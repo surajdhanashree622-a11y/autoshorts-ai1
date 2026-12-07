@@ -1,0 +1,5 @@
+{
+"name":"AutoShorts AI","short_name":"AutoShorts","start_url":"./index.html","display":"standalone",
+"background_color":"#0e1325","theme_color":"#11162a",
+"icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
